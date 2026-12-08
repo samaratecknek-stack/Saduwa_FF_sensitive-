@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saduwa FF Sensitive</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ff0055, #ff7b00, #7928ca, #00c6ff, #00f5d4);
+      background-size: 450% 450%;
+      animation: rainbowBg 9s ease infinite;
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    @keyframes rainbowBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Intro Splash Animation */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #1e1b4b, #090d16 75%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 999;
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
+    }
+
+    .intro-overlay.hide {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pulse-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff0080, #ff8c00, #00f5d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 35px rgba(0, 245, 212, 0.7), 0 0 70px rgba(255, 0, 128, 0.5);
+      animation: ringPulse 1.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.95) rotate(-4deg); }
+      100% { transform: scale(1.08) rotate(4deg); }
+    }
+
+    .intro-brand {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ff0080, #ffe600, #00f5d4, #ff0080);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShine 2.5s linear infinite, popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes textShine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(24px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .intro-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 600;
+      animation: fadeSlideUp 1s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .skip-intro-btn {
+      margin-top: 22px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .main-box {
+      width: 100%;
+      max-width: 470px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.34);
+      border-radius: 26px;
+      padding: 20px 16px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      animation: cardReveal 0.7s ease;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-anim {
+      text-align: center;
+      padding: 15px 12px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #ffe600, #00f5d4);
+      background-size: 250% 250%;
+      animation: bannerSlide 5s ease infinite;
+      color: #090d16;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(0, 245, 212, 0.28);
+    }
+
+    @keyframes bannerSlide {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .header-tag {
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .replay-btn {
+      float: right;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .search-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 7px;
+      clear: both;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .your-phone-input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid rgba(0, 245, 212, 0.55);
+      background: rgba(9, 13, 22, 0.95);
+      color: #ffffff;
+      font-size: 14.5px;
+      outline: none;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .your-phone-input:focus {
+      border-color: #fde047;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+    }
+
+    .go-btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #00f5d4);
+      color: #090d16;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 0, 128, 0.35);
+    }
+
+    .sensi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 20px;
+      padding: 15px 13px;
+      margin-bottom: 16px;
+      animation: resultPop 0.35s ease;
+    }
+
+    @keyframes resultPop {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .phone-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #00f5d4;
+    }
+
+    .fire-badge {
+      background: linear-gradient(90deg, #ff0080, #ff8c00);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid-sensi {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .box-stat {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 13px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .box-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+
+    .box-num {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .tip-box {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #f1f5f9;
+      background: rgba(0, 245, 212, 0.1);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 11px;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(90deg, #00f5d4, #00c6ff);
+      color: #090d16;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .saved-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 8px;
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: #fda4af;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .saved-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <!-- Mulinma Watena Animation -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="pulse-ring">🎯</div>
+    <div class="intro-brand">Saduwa FF Sensitive</div>
+    <div class="intro-sub">Any Phone • Instant FF Sensitivity Generator</div>
+    <button type="button" class="skip-intro-btn" id="skipIntroBtn">Enter Search →</button>
+  </div>
+
+  <!-- Main App -->
+  <div class="main-box">
+    <button type="button" class="replay-btn" id="replayIntroBtn">✨ Animation</button>
+
+    <div class="header-anim">
+      <div class="header-title">Saduwa FF Sensitive</div>
+      <div class="header-tag">🔥 Search Any Phone in the World 🔥</div>
+    </div>
+
+    <label for="yourPhoneInput" class="search-label">📱 Your Phone</label>
+    <div class="search-bar">
+      <input
+        type="text"
+        id="yourPhoneInput"
+        class="your-phone-input"
+        placeholder="Your Phone — ඕනෑම phone එකක් ගහන්න..."
+        autocomplete="off"
+      />
+      <button type="button" class="go-btn" id="findSensiBtn">Search</button>
+    </div>
+
+    <div class="sensi-card" id="sensiCard"></div>
+
+    <div class="saved-head">
+      <span>Saved Phones (<span id="savedCount">0</span>)</span>
+      <button type="button" class="clear-btn" id="clearSavedBtn">Clear</button>
+    </div>
+    <div class="saved-list" id="savedList"></div>
+  </div>
+
+  <script>
+    const introOverlay = document.getElementById("introOverlay");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+    const replayIntroBtn = document.getElementById("replayIntroBtn");
+    const yourPhoneInput = document.getElementById("yourPhoneInput");
+    const findSensiBtn = document.getElementById("findSensiBtn");
+    const sensiCard = document.getElementById("sensiCard");
+    const savedList = document.getElementById("savedList");
+    const savedCount = document.getElementById("savedCount");
+    const clearSavedBtn = document.getElementById("clearSavedBtn");
+
+    const SAVED_KEY = "saduwa_ff_sensitive_saved_v1";
+    let introTimer = null;
+    let currentData = null;
+
+    function startIntro() {
+      clearTimeout(introTimer);
+      introOverlay.classList.remove("hide");
+      introTimer = setTimeout(() => {
+        introOverlay.classList.add("hide");
+      }, 2200);
+    }
+
+    skipIntroBtn.addEventListener("click", () => {
+      clearTimeout(introTimer);
+      introOverlay.classList.add("hide");
+      yourPhoneInput.focus();
+    });
+
+    replayIntroBtn.addEventListener("click", startIntro);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Loke thiyana ona phone name ekak gahuwath sensitivity generate karana function eka
+    function generateForAnyPhone(rawName) {
+      const cleanName = (rawName || "").trim() || "Your Phone";
+      const lower = cleanName.toLowerCase();
+
+      let hash = 0;
+      for (let i = 0; i < lower.length; i++) {
+        hash = (hash * 37 + lower.charCodeAt(i) * (i + 1)) % 100000;
+      }
+
+      let baseGen = 185;
+      let baseRd = 172;
+      let base2x = 158;
+      let base4x = 146;
+      let baseSn = 114;
+      let baseFl = 160;
+      let fireBtn = 46;
+      let tip = "Smooth upward drag එකක් සමඟ training ground එකේ aim check කරලා තමන්ගේ අතට ගැළපෙන විදියට fine-tune කරන්න.";
+
+      if (lower.includes("iphone") || lower.includes("ipad") || lower.includes("mac")) {
+        baseGen = 174;
+        baseRd = 160;
+        base2x = 146;
+        base4x = 135;
+        baseSn = 104;
+        baseFl = 152;
+        fireBtn = 44;
+        tip = "iOS touch response එක ඉහළ නිසා ගොඩක් ඉක්මනින් drag නොකර steady upward swipe එකක් දෙන්න.";
+      } else if (lower.includes("tab") || lower.includes("pad")) {
+        baseGen = 197;
+        baseRd = 184;
+        base2x = 172;
+        base4x = 160;
+        baseSn = 124;
+        baseFl = 170;
+        fireBtn = 50;
+        tip = "ලොකු tablet/pad screen එකක drag දුර වැඩි නිසා General ඉහළ අගයක තබාගෙන smooth drag කරන්න.";
+      } else if (
+        lower.includes("pro") ||
+        lower.includes("ultra") ||
+        lower.includes("rog") ||
+        lower.includes("poco") ||
+        lower.includes("iqoo") ||
+        lower.includes("s23") ||
+        lower.includes("s24") ||
+        lower.includes("s25") ||
+        lower.includes("oneplus")
+      ) {
+        baseGen = 178;
+        baseRd = 165;
+        base2x = 150;
+        base4x = 138;
+        baseSn = 106;
+        baseFl = 155;
+        fireBtn = 45;
+        tip = "High-performance display එකක over-flick වළක්වාගෙන clean drag එකකින් aim කරන්න.";
+      } else if (
+        lower.includes("12c") ||
+        lower.includes("m02") ||
+        lower.includes("a03") ||
+        lower.includes("a04") ||
+        lower.includes("a05") ||
+        lower.includes("c55") ||
+        lower.includes("c65") ||
+        lower.includes("lite")
+      ) {
+        baseGen = 193;
+        baseRd = 179;
+        base2x = 165;
+        base4x = 153;
+        baseSn = 119;
+        baseFl = 166;
+        fireBtn = 48;
+        tip = "Entry/budget device එකක lag අඩු කරගන්න graphics Smooth තබා මැදි වේගයෙන් upward drag කරන්න.";
+      }
+
+      const jitter = (hash % 9) - 4; // -4 to +4
+      const clamp = (n) => Math.max(50, Math.min(200, n + jitter));
+
+      return {
+        phone: cleanName,
+        general: clamp(baseGen),
+        redDot: clamp(baseRd),
+        x2: clamp(base2x),
+        x4: clamp(base4x),
+        sniper: clamp(baseSn),
+        freeLook: clamp(baseFl),
+        fireBtn: Math.max(35, Math.min(60, fireBtn + ((hash % 5) - 2))),
+        tip
+      };
+    }
+
+    function renderSensi(data) {
+      currentData = data;
+      sensiCard.innerHTML = `
+        <div class="phone-top">
+          <span class="phone-title">📱 ${escapeHtml(data.phone)}</span>
+          <span class="fire-badge">Fire Btn: ${data.fireBtn}%</span>
+        </div>
+        <div class="grid-sensi">
+          <div class="box-stat"><div class="box-label">General</div><div class="box-num">${data.general}</div></div>
+          <div class="box-stat"><div class="box-label">Red Dot</div><div class="box-num">${data.redDot}</div></div>
+          <div class="box-stat"><div class="box-label">2x Scope</div><div class="box-num">${data.x2}</div></div>
+          <div class="box-stat"><div class="box-label">4x Scope</div><div class="box-num">${data.x4}</div></div>
+          <div class="box-stat"><div class="box-label">Sniper</div><div class="box-num">${data.sniper}</div></div>
+          <div class="box-stat"><div class="box-label">Free Look</div><div class="box-num">${data.freeLook}</div></div>
+        </div>
+        <div class="tip-box">💡 ${escapeHtml(data.tip)}</div>
+        <button type="button" class="save-btn" id="savePhoneBtn">Save ${escapeHtml(data.phone)} Preset 💾</button>
+      `;
+
+      document.getElementById("savePhoneBtn").addEventListener("click", () => {
+        const list = getSaved();
+        list.unshift(currentData);
+        localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+        renderSaved();
+      });
+    }
+
+    function runSearch() {
+      renderSensi(generateForAnyPhone(yourPhoneInput.value));
+    }
+
+    function getSaved() {
+      const raw = localStorage.getItem(SAVED_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function renderSaved() {
+      const list = getSaved();
+      savedCount.textContent = list.length;
+      savedList.innerHTML = "";
+      if (list.length === 0) {
+        savedList.innerHTML = '<div class="saved-card">තාම saved phones නැහැ.</div>';
+        return;
+      }
+      list.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "saved-card";
+        div.innerHTML = `
+          <strong>${escapeHtml(item.phone)}</strong> (Fire: ${item.fireBtn}%)<br/>
+          Gen: <strong>${item.general}</strong> • RD: <strong>${item.redDot}</strong> • 2x: <strong>${item.x2}</strong> • 4x: <strong>${item.x4}</strong> • Sn: <strong>${item.sniper}</strong>
+        `;
+        savedList.appendChild(div);
+      });
+    }
+
+    findSensiBtn.addEventListener("click", runSearch);
+    yourPhoneInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runSearch();
+      }
+    });
+    yourPhoneInput.addEventListener("input", () => {
+      if (yourPhoneInput.value.trim().length > 0) {
+        runSearch();
+      }
+    });
+
+    clearSavedBtn.addEventListener("click", () => {
+      localStorage.removeItem(SAVED_KEY);
+      renderSaved();
+    });
+
+    startIntro();
+    renderSensi(generateForAnyPhone("Your Phone"));
+    renderSaved();
+  </script>
+</body>
+</html>
